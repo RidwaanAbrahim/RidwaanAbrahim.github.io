@@ -73,3 +73,66 @@ footer{font-size:14px;gap:12px}.split h2{margin-bottom:0}}
 .cv .split:last-child{border-bottom:none}
 @media(max-width:900px){nav{gap:18px}.cvintro{flex-wrap:wrap}}
 @media(max-width:760px){nav{gap:clamp(12px,4vw,26px);font-size:14px}.cvintro{align-items:flex-start;flex-direction:column}.records h3{font-size:19px}}
+
+.feature{display:inline-block;margin-top:1em;font-weight:700;font-size:17px;border-bottom:2px solid #ee8b54}
+.feature:hover{color:#ffc398}
+:focus-visible{outline:3px solid #ca6030;outline-offset:5px}
+.folio{display:none}
+.course{display:block;margin-top:30px}
+.project h1{margin-top:15px}
+.narrative,.bowl,.pair{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+.narrative,.bowl{padding:clamp(42px,5vw,80px) 0}
+.narrative{border-bottom:1px solid var(--line)}
+.narrative h2{font-size:clamp(31px,2.85vw,42px);margin:10px 0 22px}
+.narrative p:last-child,.bowl p:last-child,.process p{margin-bottom:0}
+.process .cards{padding:0}
+.process figcaption{font-weight:700;color:var(--green);font-size:20px;margin:15px 0 6px}
+.project .cards img{object-fit:contain;background:#303643}
+.bowl{align-items:center}
+.bowl h2{margin-top:0}
+.pair{gap:4%}
+.pair img{aspect-ratio:3/4;object-fit:cover}
+.pair figcaption{margin:10px 0 0}
+.result{background:var(--green);color:var(--paper);font-size:clamp(19px,1.6vw,24px);padding:1.5em 2em;margin:0;text-wrap:pretty}
+.result strong{color:#ffc398}
+code{font-size:.89em;overflow-wrap:anywhere}
+p{text-wrap:pretty}
+@media(max-width:960px){.bowl{grid-template-columns:1fr;gap:30px}.pair{max-width:540px}.narrative h2{font-size:30px}}
+@media(max-width:760px){.narrative{grid-template-columns:1fr;gap:32px}.pair figcaption{font-size:14px}.result{padding:22px}.course{margin-top:20px}.feature{font-size:16px}.hero .wrap{padding-bottom:62vw}.project .process .cards{gap:35px}.project .pinion{max-width:440px;justify-self:center}}
+@media(max-width:390px){.project h1{font-size:12vw}.hero h1{font-size:15vw}.hero .wrap{padding-top:26px}nav{gap:12px}footer{font-size:13px}}
+@page{size:Letter;margin:0}
+@media print{
+ body:has(.project){font:10.6pt/1.34 DM,Arial,sans-serif;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body:has(.project) :is(header,footer,.row,.back,.action){display:none}
+ .project{width:100%;max-width:none}
+ .sheet{height:11in;padding:32pt 40pt 27pt;display:flex;flex-direction:column;justify-content:space-between;break-after:page}
+ .sheet:last-child{break-after:auto}
+ .sheet>*{flex:none}
+ .folio{display:flex;align-items:center;justify-content:space-between;border-bottom:1pt solid var(--green);font-size:9pt;padding-bottom:8pt}
+ .folio b{font-size:10pt}
+ .end{border:0;border-top:.6pt solid var(--line);padding:8pt 0 0}
+ .end b{font-size:9pt}
+ .end a{text-decoration:underline;text-underline-offset:2pt}
+ .project :is(.lead,.process,.bowl,.split,.narrative,.cards){padding:0;border:0;gap:20pt}
+ .project .lead{grid-template-columns:1.6fr 1fr}
+ .project .pinion{width:100%}
+ .project .pinion img{height:156pt;object-fit:contain}
+ .project h1{font-size:41pt;line-height:.96;margin:9pt 0 12pt}
+ .project h2,.project .narrative h2{font-size:19pt;line-height:1.04;margin:4pt 0 8pt}
+ .project .deck{font-size:12pt;line-height:1.36;margin:0}
+ .project small,.project figcaption{font-size:9pt;line-height:1.24;margin:5pt 0 0}
+ .project small{font-weight:700;color:#96411e}
+ .project p:not(.deck,.result){margin:0 0 6pt}
+ .project p:last-child{margin-bottom:0}
+ .project .cards img{height:119pt;aspect-ratio:auto;object-fit:contain}
+ .project .cards p{font-size:10pt;max-width:none}
+ .project .process figcaption{font-size:10.5pt;margin:6pt 0 3pt}
+ .project .narrative,.project .process,.project .reflection{border-top:.6pt solid var(--line);padding-top:12pt}
+ .project .narrative h2{font-size:17pt}
+ .project .bowl{grid-template-columns:1fr 1.1fr;gap:16pt}
+ .project .pair{gap:7pt}
+ .project .pair figcaption{font-size:8.5pt}
+ .project .result{padding:12pt 15pt;font-size:11pt}
+ .project .reflection{display:block;font-size:11.3pt;line-height:1.42}
+ .project .reflection h2{font-size:22pt}
+}

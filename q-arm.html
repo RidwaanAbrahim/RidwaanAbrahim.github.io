@@ -2,12 +2,56 @@
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Q-Arm gripper | Ridwaan Abrahim</title><meta name="description" content="How our McMaster team built a rack-and-pinion gripper, tested six products and changed the pickup point to carry a bowl.">
 <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css"></head>
-<body><header><div class="wrap"><a class="brand" href="index.html"><img width="42" height="42" alt="" src="assets/mark.svg">Ridwaan Abrahim</a><nav><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="resume.html">Résumé</a></nav></div></header>
-<main><div class="wrap"><section class="lead"><div><a class="back" href="projects.html">← Projects</a><h1>The Q-Arm’s<br><em>hardest lift</em></h1><p class="deck">Our gripper closed around a bowl, then lost it the moment the arm lifted. Changing where we gripped it made the difference.</p><small>Engineering 1P13 · Project 1 · Fall 2026<br>Team Thurs-08 · Team manager</small><br><a class="action" href="Ridwaan-P1-Portfolio.pdf">View learning portfolio (PDF) ↗</a></div>
-<figure class="pinion"><img src="assets/40.jpeg" alt="Pinion between the parallel racks"><figcaption>The pinion drives two racks in opposite directions, keeping the jaws parallel.</figcaption></figure></section>
-<section class="split"><div><small>Project narrative</small><h2>From barcode to bin</h2></div><div><p>Our five-person team built a gripper for an order-packing robot. The gripper had to weigh under 100 g and use one servo to handle a sponge, bottle, chess rook, twelve-sided die, witch hat and bowl.</p><p>My initial concept had one fixed jaw. That meant the centre of the opening shifted with the width of the product. We chose a rack and pinion so both jaws would travel the same distance towards the centre.</p><p>As team manager, I checked in with teammates and followed up when tasks fell behind. I also designed the logic for calculating each customer’s total spending and the quantity of each product ordered.</p><p>We lifted all six products in testing. During the demo, the Q-Arm packed the items listed on a scanned order and returned to its starting position.</p></div></section>
-<section class="process"><h2>Making a broken axle replaceable</h2><div class="cards"><figure><img src="assets/44.jpeg" alt="First printed design"><figcaption>First design</figcaption><p>The guide pegs limited jaw travel. When the printed axle snapped, we had to reprint the base because the two formed a single part.</p></figure><figure><img src="assets/48.jpeg" alt="Revised reinforced jaws and bolted lid"><figcaption>Revised assembly</figcaption><p>We moved the pegs closer together and used a replaceable bolt as the axle. We also bolted the lid down after the magnets let go.</p></figure></div></section>
-<section class="split"><figure><img src="assets/67.jpeg" alt="Q-Arm carrying the bowl"><figcaption>The Q-Arm lifting the bowl by its top protrusion.</figcaption></figure><div><h2>A better grip on the bowl</h2><p>The rubber lining gave the jaws traction, but the bowl could still rotate between them. As the arm lifted, the bowl tipped and slipped free. Would a different point of contact keep it steady?</p><p>We changed the pickup coordinates to grip the small protrusion on top. The arm carried the bowl to the bin without dropping it. Because each product had its own Python function, we could adjust that pickup without changing the other five.</p></div></section>
-<section class="split"><div><small>Personal reflection</small><h2>Could we repeat the same grip?</h2></div><div><p>The hardest part of testing was deciding what to change after a failed pickup. Sometimes the jaws closed firmly. On the next run they barely touched the same product. Adjusting the arm’s position made sense only if the jaws started each run the same distance apart.</p><p>I expected a 30° clockwise command followed by 30° counterclockwise to restore the original gap. Sometimes it seemed to take nearly 60° in reverse. Even that varied, so a fixed correction could have made the next pickup worse.</p><p>Next time I’d hold the arm and object in place, start from a measured gap and record the opening after each command over several trials. That would tell me whether the jaw motion was repeatable before I changed the arm coordinates.</p></div></section>
-<section class="split"><h2>What counted as finished?</h2><div><p>Dividing the work by strength helped us meet the deadline. As team manager, though, I found it hard to judge how close we were to the demo because our schedule grouped all the coding into one task.</p><p>The code could run on a laptop while the gripper still missed its target. Next time, I’d ask two questions. Does the code run? Can the arm pack a complete order?</p></div></section><div class="row"><small>CAD and demonstration images by Team Thurs-08</small><a href="Ridwaan-P1-Portfolio.pdf">P1 portfolio PDF ↗</a></div></div></main>
+<body><header><div class="wrap"><a class="brand" href="index.html"><img width="42" height="42" alt="" src="assets/mark.svg">Ridwaan Abrahim</a><nav><a href="index.html">Home</a><a aria-current="true" href="projects.html">Projects</a><a href="about.html">About</a><a href="resume.html">Résumé</a></nav></div></header>
+<main class="wrap project">
+<article class="sheet">
+<div class="folio"><b>Ridwaan Abrahim</b><span>McMaster University · ENGINEER 1P13 · Fall 2026</span></div>
+<section class="lead">
+<div><a class="back" href="projects.html">← Projects</a>
+<small class="course">ENGINEER 1P13 · Project 1 · Fall 2026</small>
+<h1>The Q-Arm’s<br><em>hardest lift</em></h1>
+<p class="deck">Our gripper could lift a chess rook, but a bowl slipped out as soon as the arm moved. We kept the same jaws and changed where they gripped.</p>
+<a class="action" href="Ridwaan-P1-Portfolio.pdf">Open the P1 learning portfolio (PDF) ↗</a></div>
+<figure class="pinion"><img src="assets/40.jpeg" alt="Top view of the central pinion meshing with a rack on each side"><figcaption>One servo drives both jaws. As the pinion turns, the racks slide in opposite directions.</figcaption></figure></section>
+<section class="narrative">
+<div><small>Project narrative</small><h2>One gripper, six objects</h2>
+<p>Our five-person team had to pack a scanned order using the Q-Arm, one supplied servo and a gripper weighing less than 100 g. The same jaws had to handle a sponge, a bottle, a chess rook, a twelve-sided die, a witch hat and a bowl.</p>
+<p>I modelled a fixed jaw and a rotating jaw in Autodesk Inventor. With one jaw fixed, the centre of the opening shifted as the gap changed. We chose a rack and pinion so the jaws would stay parallel and close towards the same centre point.</p></div>
+<div><small>Team Thurs-08</small><h2>My role as team manager</h2>
+<p>I tracked deadlines on our Gantt chart and checked in with teammates about overdue tasks. After an early grip test with rubber bands, I bought the rubber strips we used to line the jaws.</p>
+<p>I mapped out the logic for <code>customer_summary()</code>. This Python function reads a customer’s past orders, adds up their spending and counts how many of each product they ordered.</p></div>
+</section>
+<section class="process"><h2>One broken axle cost us a whole base</h2>
+<div class="cards">
+<figure><img src="assets/44.jpeg" alt="First CAD assembly with the pinion and guide pegs exposed"><figcaption>First prototype</figcaption><p>We printed the axle as part of the base, so when it snapped we had to reprint both. The guide pegs also stopped the jaws short of a full grip.</p></figure>
+<figure><img src="assets/48.jpeg" alt="Revised CAD assembly with a lid bolt, nut slot and reinforcing rib labelled"><figcaption>Revised assembly</figcaption><p>We used a replaceable metal bolt for the axle and moved the pegs closer together. When the magnets failed to hold the lid down, we bolted it in place.</p></figure>
+</div></section>
+<div class="folio end"><span>CAD and photographs by Team Thurs-08</span><b>Project 1 · Learning portfolio &nbsp; 1 / 2</b></div>
+</article>
+<article class="sheet">
+<div class="folio"><b>Ridwaan Abrahim</b><span>McMaster University · ENGINEER 1P13 · Fall 2026</span></div>
+<section class="bowl">
+<div class="pair">
+<figure><img src="assets/bowl-test.jpg" alt="Popsicle sticks wrapped in rubber bands placed against the curved sides of the red bowl"><figcaption>Testing the sides by hand</figcaption></figure>
+<figure><img src="assets/67.jpeg" alt="Q-Arm lifting the red bowl by the small raised feature on top"><figcaption>Lifting from the top</figcaption></figure>
+</div>
+<div><h2>Where the jaws met the bowl</h2><p>We wrapped rubber bands around popsicle sticks to test the grip by hand. Objects with sloping sides could still turn. We saw the same problem on the Q-Arm. Even with rubber on the jaws, the bowl rotated between them.</p>
+<p>We changed the pickup coordinates in <code>pack_bowl()</code> so the jaws closed on the small raised circle on top. The arm carried the bowl to the bin without dropping it. Each object had its own Python function, so the other five pickups stayed the same.</p></div>
+</section>
+<p class="result"><strong>We lifted all six objects in testing.</strong> In the final demonstration, we scanned an order barcode. The Q-Arm placed the requested items in the bin and returned to its starting position.</p>
+<section class="split reflection">
+<div><small>Personal reflection</small><h2>Why didn’t 30° undo 30°?</h2></div>
+<div><p>The most frustrating part was watching the jaws barely touch an object they’d just picked up. Was the arm in the wrong place, or had the jaws started farther apart?</p>
+<p>I expected a 30° clockwise command followed by 30° counterclockwise to restore the original gap. Sometimes it seemed to take nearly 60° in reverse. The amount varied from run to run, so doubling the return angle could leave the jaws too far apart on the next attempt.</p>
+<p>I’d now test the jaws with the arm stationary and no object between them. I’d start each trial at the same measured gap, send the same pair of commands and measure the gap again. If it varied, I’d investigate the gripper first. If it held steady, I’d put the object back in a marked position and test the pickup coordinates.</p></div>
+</section>
+<section class="split reflection">
+<h2>What did “finished” mean?</h2>
+<div><p>Splitting the work by strength felt fair. One teammate did most of the coding while another sanded the printed parts. My mistake was giving “coding” one line on our schedule. Even with regular check-ins, I couldn’t tell from that line whether the functions worked together on the arm.</p>
+<p>I’d keep the same division of work and schedule a joint test earlier. Could we pack the same order twice without resetting the jaws by hand? I’d use the same approach in my woodworking business by scheduling a dry fit of all the parts before committing to a finish date.</p></div>
+</section>
+<div class="row"><small>CAD and photographs by Team Thurs-08</small><a href="Ridwaan-P1-Portfolio.pdf">P1 learning portfolio (PDF) ↗</a></div>
+<div class="folio end"><a href="https://ridwaanabrahim.github.io/q-arm.html">ridwaanabrahim.github.io/q-arm.html ↗</a><b>Project 1 · Learning portfolio &nbsp; 2 / 2</b></div>
+</article>
+</main>
 <footer class="wrap"><a href="index.html">Ridwaan Abrahim</a><a href="projects.html">Project index ↗</a></footer></body></html>
